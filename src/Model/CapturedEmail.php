@@ -82,9 +82,10 @@ class CapturedEmail extends DataObject
     protected static function formatEmailAddress(array $emails): string
     {
         $return = '';
-        if(is_string($emails)) {
+        if (is_string($emails)) {
             return $emails;
-        } elseif(is_array($emails)) {
+        }
+        if (is_array($emails)) {
             foreach ($emails as $address => $title) {
                 $return .= $title->getName();
                 if ($title) {

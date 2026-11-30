@@ -3,6 +3,8 @@
 namespace Sunnysideup\MailCapture\Controller;
 
 use Override;
+use SilverStripe\Forms\GridField\GridFieldEditButton;
+use SilverStripe\Forms\GridField\GridFieldDeleteAction;
 use SilverStripe\Admin\ModelAdmin;
 use Sunnysideup\MailCapture\Form\ViewEmailButton;
 use Sunnysideup\MailCapture\Model\CapturedEmail;
@@ -36,8 +38,8 @@ class MailCaptureAdmin extends ModelAdmin
         if ($this->modelClass == CapturedEmail::class) {
             $grid = $form->Fields()->dataFieldByName($this->sanitiseClassName($this->modelClass));
             if ($grid) {
-                $grid->getConfig()->removeComponentsByType('GridFieldEditButton');
-                $grid->getConfig()->removeComponentsByType('GridFieldDeleteAction');
+                $grid->getConfig()->removeComponentsByType(GridFieldEditButton::class);
+                $grid->getConfig()->removeComponentsByType(GridFieldDeleteAction::class);
                 $grid->getConfig()->addComponent(new ViewEmailButton());
             }
         }

@@ -8,4 +8,4 @@ SilverStripe\Control\Email\Email:
 
 SilverStripe\Control\Director:
   rules:
-    'admin/capture-email-viewer': 'Sunnysideup\MailCapture\Controller\CapturedEmailController'
+    'admin/capture-email-viewer//$Action/$ID': 'Sunnysideup\MailCapture\Controller\CapturedEmailController'
