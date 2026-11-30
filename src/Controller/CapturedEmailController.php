@@ -30,6 +30,7 @@ class CapturedEmailController extends Controller implements PermissionProvider
         if ($id !== 0) {
             $email = CapturedEmail::get()->byID($id);
             if ($email) {
+                $this->getResponse()->addHeader('Content-Security-Policy', 'sandbox');
                 return ['Email' => $email];
             }
         }

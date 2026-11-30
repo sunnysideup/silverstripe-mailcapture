@@ -24,7 +24,7 @@ class ViewEmailButton implements GridField_ColumnProvider
     {
         if($record->canView()) {
             $data = ArrayData::create([
-                'Link' => Controller::join_links('CapturedEmailController', 'view', $record->ID)
+                'Link' => Controller::join_links('admin/capture-email-viewer', 'view', $record->ID)
             ]);
             return $data->renderWith('ViewEmailButton');
         }
